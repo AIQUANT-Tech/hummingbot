@@ -146,8 +146,14 @@ class GatewaySwapCommand:
             self.notify("\n=== Swap Transaction ===")
 
             # Token information
-            self.notify(f"Token In: {base_token} ({token_in})")
-            self.notify(f"Token Out: {quote_token} ({token_out})")
+            if side == "BUY":
+                # Buying base with quote
+                self.notify(f"Token In: {quote_token} ({token_in})")  # Spending quote
+                self.notify(f"Token Out: {base_token} ({token_out})")  # Receiving base
+            else:
+                # Selling base for quote
+                self.notify(f"Token In: {base_token} ({token_in})")   # Spending base
+                self.notify(f"Token Out: {quote_token} ({token_out})")  # Receiving quote
 
             # Get connector config to show slippage
             connector_config = await self._get_gateway_instance().get_connector_config(

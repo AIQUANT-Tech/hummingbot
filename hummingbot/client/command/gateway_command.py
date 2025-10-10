@@ -303,6 +303,7 @@ Use 'gateway <command> --help' for more information about a command.""")
                     response = await self._get_gateway_instance().add_wallet(
                         chain=chain,
                         private_key=wallet_input,
+                        network=default_network,
                         set_default=True
                     )
 

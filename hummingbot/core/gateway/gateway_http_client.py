@@ -589,6 +589,8 @@ class GatewayHttpClient:
         request = {"chain": chain, "setDefault": set_default}
         if private_key:
             request["privateKey"] = private_key
+        if network:
+            request["network"] = network
         request.update(kwargs)
         return await self.api_request(method="post", path_url="wallet/add", params=request)
 
